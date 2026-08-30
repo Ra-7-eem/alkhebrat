@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>القصة الاولى | مكتب الخبرات المتعددة</title>
+  <meta name="description" content="قصة نجاح: خفض التكاليف وتحويل خسارة شهرية الى ربح مباشر." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"El Messiri"', 'sans-serif'],
+            body: ['"Cairo"', 'sans-serif']
+          },
+          colors: {
+            brand: '#1F3B8F',
+            brandDark: '#142A63',
+            gold: '#F2B21B',
+            ink: '#0F1C2E',
+            muted: '#5A6A82'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #1f3b8f;
+      --brand-dark: #142a63;
+      --gold: #f2b21b;
+      --ink: #0f1c2e;
+      --mist: #eef3ff;
+      --line: rgba(31, 59, 143, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Cairo", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(59, 130, 246, 0.22), transparent 32%),
+        radial-gradient(circle at 82% 6%, rgba(242, 178, 27, 0.18), transparent 28%),
+        linear-gradient(145deg, #f7f9ff 0%, #eaf1ff 48%, #e3ebff 100%);
+      overflow-x: hidden;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to left, rgba(8, 31, 78, 0.88), rgba(17, 64, 150, 0.75));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 14px 35px rgba(6, 21, 56, 0.22);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 20px 45px rgba(10, 36, 88, 0.18);
+      backdrop-filter: blur(12px);
+      transition: transform 280ms ease, box-shadow 280ms ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      color: #183f80;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #f2b21b, #1f3b8f);
+      box-shadow: 0 0 0 5px rgba(31, 59, 143, 0.08);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition: opacity 640ms ease, transform 640ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .story-chip {
+      border: 1px solid rgba(242, 178, 27, 0.45);
+      background: rgba(242, 178, 27, 0.14);
+      color: #8d6513;
+    }
+
+    .cta-btn {
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(20, 42, 99, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .glass-card { backdrop-filter: blur(8px); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="index.html#stories" class="inline-flex items-center gap-2 rounded-full bg-white/10 text-white px-4 py-2 text-sm hover:bg-white/20 transition">
+        <span>العودة لقصص النجاح</span>
+      </a>
+      <a href="index.html" class="inline-flex items-center gap-3">
+        <img src="Media/logo-5zq2N5pl.png" alt="شعار مكتب الخبرات المتعددة" class="h-10 sm:h-12 w-auto object-contain" />
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <section class="reveal glass-card rounded-3xl p-6 sm:p-8 border border-white/70">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h1 class="font-display text-3xl sm:text-4xl text-brand">خسارة شهرية صامتة</h1>
+        <span class="story-chip rounded-full px-3 py-1 text-xs font-bold">خفض التكاليف</span>
+      </div>
+      <p class="mt-3 text-lg font-bold text-brandDark">هل تصدق ان مطعم كان يخسر 19,800 ريال شهريا بدون ما يدري؟</p>
+      <p class="mt-3 text-sm text-muted">قصة نجاح رقم 1</p>
+    </section>
+
+    <section class="reveal glass-card rounded-3xl p-6 sm:p-8 mt-6">
+      <div class="space-y-5 text-[1.02rem] leading-relaxed text-slate-700">
+        <div>
+          <p class="section-label">المشكلة</p>
+          <p>احد عملائنا يمتلك مطعم بخاري متخصص في الارز والدجاج الشواية، ويحقق كمية مبيعات يومية تصل الى 220 حبة دجاج. عندما اشترك في خدمات مكتبنا، قمنا بتحليل تكلفة المشتريات، وتحديدا سعر شراء الدجاج، حيث كان يتم شراء الحبة بسعر 15 ريال.</p>
+        </div>
+
+        <p>وبفضل الله ثم بفضل خبرتنا ومعرفتنا باسعار السوق والموردين، قمنا بتوجيه العميل الى مورد بديل يقدم نفس الجودة بسعر 12 ريال فقط للحبة.</p>
+
+        <div>
+          <p class="section-label">النتيجة كانت كالتالي</p>
+          <ul class="list-disc pr-5 space-y-2 marker:text-brand">
+            <li>توفير 3 ريال في كل حبة دجاج.</li>
+            <li>اي توفير يومي يبلغ 660 ريال (3 ريال × 220 حبة).</li>
+            <li>توفير شهري بلغ 19,800 ريال، غير مبلغ الربح في كل دجاجة.</li>
+          </ul>
+        </div>
+
+        <p>هذا التوفير تحقق بدون اي تغيير في جودة المنتج او زيادة في الاسعار، بل من خلال ادارة ذكية لسلسلة التوريد.</p>
+
+        <div>
+          <p class="section-label">الاثر الحقيقي</p>
+          <p>هذا المبلغ لم يكن مجرد رقم، بل تحول الى زيادة مباشرة في صافي الربح بدون:</p>
+          <ul class="list-disc pr-5 space-y-2 marker:text-brand">
+            <li>رفع الاسعار.</li>
+            <li>تغيير المنتج.</li>
+            <li>او التأثير على رضا العملاء.</li>
+          </ul>
+        </div>
+
+        <p><span class="section-label">الرسالة</span> زيادة ارباحك تبدا من التحكم الذكي في التكاليف، وليس فقط زيادة المبيعات.</p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="https://wa.me/966539606358" target="_blank" rel="noreferrer" class="cta-btn inline-flex items-center justify-center rounded-xl bg-brand text-white font-bold px-6 py-3">تواصل معنا</a>
+        <a href="index.html#packages" class="cta-btn inline-flex items-center justify-center rounded-xl border border-brand/20 text-brand font-bold px-6 py-3 hover:bg-brand/5">شاهد الباقات</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let particles = [];
+    let rafId = null;
+
+    const resizeCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = reducedMotion ? 20 : 42;
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * (reducedMotion ? 0.15 : 0.35),
+        vy: (Math.random() - 0.5) * (reducedMotion ? 0.15 : 0.35),
+        r: Math.random() * 1.8 + 0.6
+      }));
+    };
+
+    const drawCanvas = () => {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > window.innerWidth) p.vx *= -1;
+        if (p.y < 0 || p.y > window.innerHeight) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(31,59,143,0.22)';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j += 1) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(31,59,143,${(1 - dist / 130) * 0.14})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(drawCanvas);
+    };
+
+    const revealItems = Array.from(document.querySelectorAll('.reveal'));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.1 });
+    revealItems.forEach((el) => observer.observe(el));
+
+    const cards = Array.from(document.querySelectorAll('.glass-card'));
+    cards.forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        if (reducedMotion) return;
+        const rect = card.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / rect.width;
+        const py = (event.clientY - rect.top) / rect.height;
+        const ry = (px - 0.5) * 5;
+        const rx = (0.5 - py) * 5;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    resizeCanvas();
+    drawCanvas();
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && !rafId) {
+        drawCanvas();
+      }
+    });
+  </script>
+</body>
+</html>
